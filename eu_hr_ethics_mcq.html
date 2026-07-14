@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EU HR & Ethics · EPSO-style MCQ · Hard mode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-0:#081634;
+    --blue-1:#0c2150;
+    --blue-line:rgba(255,255,255,.12);
+    --ivory:#FAF7EF;
+    --ivory-2:#EFE9DA;
+    --gold:#FFCC00;
+    --gold-soft:#F6D873;
+    --gold-deep:#C99700;
+    --ink:#14203c;
+    --known:#3FB984;
+    --known-deep:#2c9a6b;
+    --wrong:#C4453A;
+    --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Inter",system-ui,sans-serif;
+    color:#eef2fb;
+    background:
+      radial-gradient(1200px 700px at 80% -10%, #1a3a82 0%, transparent 55%),
+      radial-gradient(900px 600px at -10% 110%, #0e2a66 0%, transparent 50%),
+      linear-gradient(160deg, var(--blue-1) 0%, var(--blue-0) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:24px 18px 64px}
+
+  /* ---------- Masthead ---------- */
+  .mast{display:flex;align-items:center;gap:14px;padding:8px 2px 22px}
+  .mast .ring-mini{flex:0 0 auto}
+  .mast h1{font-family:"Newsreader",serif;font-weight:500;font-size:1.42rem;line-height:1.1;margin:0;color:#fff}
+  .mast .sub{margin:3px 0 0;font-size:.78rem;color:#9fb0d6;letter-spacing:.3px}
+  .mast .sub b{color:var(--gold-soft);font-weight:600}
+
+  /* ---------- Star ring ---------- */
+  .ring{position:relative;display:inline-block}
+  .ring .star{
+    position:absolute;top:50%;left:50%;transform-origin:center;
+    color:rgba(255,255,255,.16);line-height:1;pointer-events:none;
+    transition:color .45s ease, text-shadow .45s ease;
+  }
+  .ring .star.lit{color:var(--gold);text-shadow:0 0 8px rgba(255,204,0,.55)}
+  .ring .center{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    text-align:center;font-family:"Inter";font-weight:700;color:#fff;line-height:1;
+  }
+
+  /* ---------- Home ---------- */
+  .intro{
+    background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+    border:1px solid var(--blue-line);border-radius:16px;padding:16px 18px;margin-bottom:22px;
+  }
+  .intro p{margin:0;font-size:.9rem;line-height:1.55;color:#c9d4ee}
+  .intro .how{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:.72rem;color:#0a1c44;background:var(--gold-soft);padding:4px 10px;border-radius:999px;font-weight:600}
+  .chip.ghost{background:transparent;color:#9fb0d6;border:1px solid var(--blue-line);font-weight:500}
+
+  .secthead{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 12px}
+  .secthead .eyebrow{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#8aa0cf}
+  .secthead .tally{font-size:.78rem;color:#aebbdc}
+
+  .mods{display:flex;flex-direction:column;gap:12px}
+  .mod{
+    width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;gap:16px;
+    background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+    border:1px solid var(--blue-line);border-radius:16px;padding:15px 16px;
+    color:inherit;font-family:inherit;
+    transition:transform .15s ease, border-color .2s ease;
+  }
+  .mod:hover{transform:translateY(-2px);border-color:rgba(255,204,0,.35)}
+  .mod:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .mod .num{font-family:"Newsreader",serif;font-size:1.5rem;color:var(--gold-soft);width:30px;flex:0 0 auto;text-align:center}
+  .mod .body{flex:1 1 auto;min-width:0}
+  .mod .title{font-family:"Newsreader",serif;font-size:1.06rem;color:#fff;margin:0 0 2px;font-weight:500}
+  .mod .blurb{font-size:.78rem;color:#a9b6d8;margin:0;line-height:1.4}
+  .mod .barwrap{margin-top:9px;height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+  .mod .bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .5s ease}
+  .mod .bar.done{background:linear-gradient(90deg,var(--known),#6fe0ab)}
+  .mod .ring-wrap{flex:0 0 auto}
+
+  .toolbar{display:flex;gap:10px;margin-top:22px;justify-content:center;flex-wrap:wrap}
+  .tbtn{
+    font-family:inherit;font-size:.8rem;color:#bcc8e6;background:transparent;
+    border:1px solid var(--blue-line);border-radius:999px;padding:8px 16px;cursor:pointer;
+    transition:border-color .2s ease,color .2s ease;
+  }
+  .tbtn:hover{border-color:rgba(255,204,0,.4);color:#fff}
+  .tbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* ---------- Study ---------- */
+  .study{display:none}
+  .study.active{display:block}
+  .home.hidden{display:none}
+
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .back{
+    font-family:inherit;cursor:pointer;color:#cdd8f2;background:transparent;border:none;
+    font-size:.86rem;display:inline-flex;align-items:center;gap:6px;padding:6px 4px;
+  }
+  .back:hover{color:#fff}
+  .back:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+  .topbar .deckname{font-family:"Newsreader",serif;font-size:1.04rem;color:#fff;flex:1 1 auto;min-width:0;font-weight:500}
+  .topbar .deckname span{display:block;font-family:"Inter";font-size:.72rem;color:#9fb0d6;font-weight:400}
+
+  .studyhead{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:14px}
+  .studyhead .counter{font-size:.8rem;color:#aebbdc;letter-spacing:.04em}
+  .studyhead .counter b{color:#fff;font-weight:600}
+  .studyhead .score{font-size:.8rem;color:#8fd6b4}
+
+  .qcard{
+    background:linear-gradient(180deg,#15347c,#0e2358);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:22px;padding:24px 22px;box-shadow:var(--shadow);
+  }
+  .qcard .tag{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold-soft);margin-bottom:12px}
+  .qcard .q{font-family:"Newsreader",serif;font-size:1.22rem;line-height:1.35;color:#fff;margin:0 0 18px}
+
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    width:100%;text-align:left;cursor:pointer;font-family:inherit;
+    display:flex;gap:12px;align-items:flex-start;
+    background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.14);
+    border-radius:14px;padding:13px 14px;color:#e6ecfa;font-size:.9rem;line-height:1.45;
+    transition:border-color .15s ease, background .15s ease, opacity .2s ease;
+  }
+  .opt:hover:not(:disabled){border-color:rgba(255,204,0,.45);background:rgba(255,255,255,.08)}
+  .opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .opt:disabled{cursor:default}
+  .opt .letter{
+    flex:0 0 auto;width:24px;height:24px;border-radius:99px;margin-top:1px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.72rem;font-weight:700;color:#0a1c44;background:var(--gold-soft);
+  }
+  .opt.correct{background:rgba(63,185,132,.18);border-color:var(--known);color:#eafff4}
+  .opt.correct .letter{background:var(--known);color:#fff}
+  .opt.wrong{background:rgba(196,69,58,.16);border-color:var(--wrong);color:#ffe9e6}
+  .opt.wrong .letter{background:var(--wrong);color:#fff}
+  .opt.dim{opacity:.45}
+
+  .explain{
+    display:none;margin-top:16px;border-radius:16px;padding:16px 18px;
+    background:linear-gradient(180deg,var(--ivory),var(--ivory-2));
+    border:1px solid rgba(20,32,60,.1);color:var(--ink);
+    font-size:.92rem;line-height:1.55;
+  }
+  .explain.show{display:block}
+  .explain .vh{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 6px}
+  .explain.good .vh{color:var(--known-deep)}
+  .explain.bad .vh{color:var(--wrong)}
+  .explain p{margin:0}
+  .explain strong{font-weight:700}
+  .explain em{color:#4a577a}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;margin-top:20px;gap:10px}
+  .nbtn{
+    font-family:inherit;font-size:.82rem;color:#cdd8f2;background:rgba(255,255,255,.06);
+    border:1px solid var(--blue-line);border-radius:999px;padding:9px 16px;cursor:pointer;
+    transition:border-color .2s,color .2s;
+  }
+  .nbtn:hover{border-color:rgba(255,204,0,.4);color:#fff}
+  .nbtn:disabled{opacity:.35;cursor:default}
+  .nbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .nbtn.primary{background:linear-gradient(180deg,var(--gold),#e6b800);color:#0a1c44;font-weight:700;border:none;padding:10px 22px}
+
+  .filterrow{display:flex;justify-content:center;margin-top:16px}
+  .toggle{
+    font-family:inherit;font-size:.76rem;color:#9fb0d6;background:transparent;
+    border:1px solid var(--blue-line);border-radius:999px;padding:7px 14px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;transition:all .2s;
+  }
+  .toggle.on{background:rgba(255,204,0,.12);border-color:rgba(255,204,0,.5);color:#fff}
+  .toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .dot{width:7px;height:7px;border-radius:99px;background:#6c748c}
+  .toggle.on .dot{background:var(--gold)}
+
+  .done-banner{
+    text-align:center;background:linear-gradient(180deg,rgba(63,185,132,.16),rgba(63,185,132,.06));
+    border:1px solid rgba(63,185,132,.4);border-radius:18px;padding:22px;margin-top:4px;display:none;
+  }
+  .done-banner.show{display:block}
+  .done-banner h3{font-family:"Newsreader",serif;font-weight:500;color:#fff;margin:8px 0 6px;font-size:1.2rem}
+  .done-banner p{margin:0;color:#bfe6d3;font-size:.86rem}
+
+  .foot{text-align:center;margin-top:30px;font-size:.74rem;color:#7e8db0;line-height:1.5}
+
+  @media (max-width:480px){
+    .wrap{padding:18px 14px 56px}
+    .qcard .q{font-size:1.1rem}
+    .mod .blurb{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition-duration:.001ms !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section class="home" id="home">
+    <header class="mast">
+      <div class="ring-mini" id="mastRing"></div>
+      <div>
+        <h1>HR, Careers &amp; Ethics</h1>
+        <p class="sub">Staff Regulations · Codes of Conduct · <b>Hard mode</b></p>
+      </div>
+    </header>
+
+    <div class="intro">
+      <p>Built from your HR fiche — Staff Regulations, careers, discipline, and the two Codes — written the way EPSO writes them: four options that are <strong>almost identical</strong> — same sentence, one changed deadline, age or authority (<em>consent</em> vs <em>consulting</em>). A correct first tap counts as mastered; a wrong one keeps the question in your review pool.</p>
+      <div class="how">
+        <span class="chip">Official exam style</span>
+        <span class="chip ghost">6 modules</span>
+        <span class="chip ghost">Options reshuffled each time</span>
+      </div>
+    </div>
+
+    <div class="secthead">
+      <span class="eyebrow">Life of an EU official</span>
+      <span class="tally" id="globalTally">—</span>
+    </div>
+
+    <div class="mods" id="modList"></div>
+
+    <div class="toolbar">
+      <button class="tbtn" id="reviewAllBtn">Full mock (all modules, shuffled)</button>
+      <button class="tbtn" id="resetBtn">Reset progress</button>
+    </div>
+
+    <p class="foot">Train to spot the ONE word that changes between options:<br>4 months vs 3 months · 66 vs 70 · two years vs three.</p>
+  </section>
+
+  <!-- ============ STUDY ============ -->
+  <section class="study" id="study">
+    <div class="topbar">
+      <button class="back" id="backBtn">‹ Back</button>
+      <div class="deckname" id="deckName">—<span id="deckSub"></span></div>
+      <div class="ring-mini" id="deckRing"></div>
+    </div>
+
+    <div class="studyhead">
+      <span class="counter">Question <b id="cardPos">1</b> of <b id="cardTotal">1</b></span>
+      <span class="score" id="sessScore"></span>
+    </div>
+
+    <div class="qcard" id="qcard">
+      <div class="tag" id="frontTag">Module</div>
+      <p class="q" id="qText">—</p>
+      <div class="opts" id="opts"></div>
+      <div class="explain" id="explain">
+        <p class="vh" id="verdictHead">Correct</p>
+        <p id="expText">—</p>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="nbtn" id="prevBtn">‹ Previous</button>
+      <button class="nbtn primary" id="nextBtn" style="visibility:hidden">Next ›</button>
+      <button class="nbtn" id="shuffleBtn">Shuffle</button>
+    </div>
+
+    <div class="filterrow">
+      <button class="toggle" id="missesToggle"><span class="dot"></span>Review only what I haven't mastered</button>
+    </div>
+
+    <div class="done-banner" id="doneBanner">
+      <div class="ring-mini" id="doneRing" style="margin:0 auto"></div>
+      <h3>Module mastered</h3>
+      <p>Every question answered correctly. Come back in a few days — spaced repetition is what makes it stick for exam day.</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ============================ DATA ============================
+   Each question: q, opts (index 0 = correct; shuffled at render), exp
+================================================================ */
+const MODULES = [
+/* ==================== MODULE 1: PRINCIPLES & NON-DISCRIMINATION ==================== */
+{ id:"m1", n:"1", name:"Principles & non-discrimination", blurb:"Staff values vs Commissioner values · Art 1d · the eight ethics principles",
+  cards:[
+    {q:"Which set of values applies to STAFF under the Staff Regulations, as opposed to Commissioners?",
+     opts:["Independence, integrity, impartiality, loyalty and objectivity.",
+           "Independence, integrity, loyalty, dignity, discretion, collegiality and collective responsibility.",
+           "Transparency, accountability, proportionality and consistency.",
+           "Independence, dignity, circumspection and collegiality."],
+     exp:"Two lists, one trap: <strong>staff — independence, integrity, impartiality, loyalty, objectivity</strong>; <strong>Commissioners — independence, integrity, loyalty, DIGNITY, DISCRETION, COLLEGIALITY and collective responsibility</strong>. Transparency and accountability are broader institutional principles. Collegiality is a Commissioner word, never a staff word."},
+    {q:"Article 1d of the Staff Regulations prohibits discrimination on grounds including:",
+     opts:["Sex, race, ethnic or social origin, language, religion, political opinion, disability, age and sexual orientation — and recognises reasonable accommodation for persons with disabilities.",
+           "Sex, race, nationality, wealth and trade union membership only.",
+           "Sex, race, religion and age, with reasonable accommodation left to each institution's discretion.",
+           "Any ground whatsoever, without a list, subject to objective justification."],
+     exp:"The Art 1d list: <strong>sex · race · ethnic or social origin · language · religion · political opinion · disability · age · sexual orientation</strong> — plus the express recognition of <strong>reasonable accommodation</strong> for persons with disabilities."},
+    {q:"The ethics principles of the Commission comprise:",
+     opts:["Independence, impartiality, objectivity, loyalty, circumspection, responsibility, transparency and accountability.",
+           "Independence, impartiality, objectivity, loyalty, economy, efficiency, effectiveness and transparency.",
+           "Lawfulness, non-discrimination, proportionality and consistency.",
+           "Independence, collegiality, subsidiarity and proportionality."],
+     exp:"Eight principles, with <strong>CIRCUMSPECTION</strong> as the giveaway odd one: <strong>independence · impartiality · objectivity · loyalty · circumspection · responsibility · transparency · accountability</strong>. Option c) is the <strong>Code of Good Administrative Behaviour</strong> list; the three E's belong to audit vocabulary."},
+    {q:"Temporary and contract agents are governed by:",
+     opts:["The Conditions of Employment of Other Servants — though many Staff Regulations duties, such as independence, ethics and discipline, apply to them by analogy.",
+           "The Staff Regulations in full, on the same footing as officials.",
+           "The national labour law of the place of employment.",
+           "The Conditions of Employment of Other Servants, with no Staff Regulations obligations applying to them."],
+     exp:"<strong>CEOS for the contract framework + Staff Regulations duties BY ANALOGY</strong> for the ethical core (independence, ethics, discipline). Both extreme options — full application and zero application — are wrong; 'by analogy' is the phrase to retain."},
+    {q:"Under the basic eligibility conditions for appointment as an official (Article 28), a candidate must:",
+     opts:["Be an EU national (unless an exception is granted), enjoy full civic rights, have fulfilled military-service obligations where applicable, produce character references, pass a competition, be medically fit and meet language requirements.",
+           "Be an EU national without exception, enjoy full civic rights and pass a competition.",
+           "Be an EU national or a national of an EEA country, and pass a competition.",
+           "Pass a competition and hold a university degree in European studies."],
+     exp:"The full Article 28 checklist — note the nuance the distractors kill: EU nationality is required <strong>'unless an exception is granted'</strong> by the appointing authority. Civic rights, military obligations, references, <strong>competition, medical fitness, languages</strong> complete the set."}
+  ]},
+
+/* ==================== MODULE 2: RIGHTS & OBLIGATIONS (REVIEW) ==================== */
+{ id:"m2", n:"2", name:"Rights & obligations — rapid review", blurb:"Title II distilled · the protection formulas · the 30-day silence",
+  cards:[
+    {q:"An official who gives evidence about harassment is protected provided they act ___; a whistleblower under Article 22a is protected provided they act ___:",
+     opts:["Honestly; reasonably and honestly.",
+           "Reasonably and honestly; honestly.",
+           "Honestly; in good faith.",
+           "In good faith; reasonably and honestly."],
+     exp:"The one-word pair that decides a point: <strong>harassment witness — 'honestly' (Art 12a); whistleblower — 'reasonably AND honestly' (Art 22a)</strong>. 'Good faith' appears in neither formula."},
+    {q:"Under Article 17a, if the Appointing Authority does not react within 30 working days to an official's notice of intended publication on Union matters:",
+     opts:["It is deemed to have had no objections — it can only object by demonstrating serious prejudice to the legitimate interests of the Union.",
+           "The publication is deemed refused and the official must resubmit.",
+           "The official may publish, but only after a further formal reminder.",
+           "The matter is referred automatically to the Director-General for Communication."],
+     exp:"<strong>Silence = green light</strong>; an objection requires a written, reasoned decision showing the matter is liable <strong>seriously to prejudice</strong> the Union's legitimate interests, within <strong>30 WORKING days</strong>. One of the rare places in the Staff Regulations where the administration's silence favours the official."},
+    {q:"Under Article 22a, officials must report suspected fraud or corruption to:",
+     opts:["Their superiors, the Secretary-General or OLAF directly.",
+           "OLAF exclusively.",
+           "Their immediate superior, who alone may escalate to OLAF.",
+           "The European Ombudsman or the Court of Auditors."],
+     exp:"The internal menu: <strong>hierarchy (immediate superior/Director-General), Secretary-General, or OLAF DIRECT</strong> — the official chooses. The <strong>Ombudsman and the Presidents of other institutions</strong> only enter at the Article 22b stage, if no action follows the internal report."},
+    {q:"Under Article 16, a former SENIOR official is generally prohibited, for 12 months after leaving:",
+     opts:["From lobbying or advocacy concerning matters they were responsible for during their last three years of service.",
+           "From any occupational activity whatsoever.",
+           "From contact with any EU institution.",
+           "From residing in the country of their former employment."],
+     exp:"The ban is <strong>targeted</strong>: 12 months · lobbying/advocacy · matters of the <strong>last three years of responsibility</strong>. The general regime for all officials: disclose activities begun <strong>within two years</strong> of leaving; conflicts can be restricted or conditioned."},
+    {q:"Under Article 19, an official needs permission to disclose duty-related information in legal proceedings, EXCEPT:",
+     opts:["In cases involving the Court of Justice or disciplinary boards.",
+           "In criminal proceedings before national courts.",
+           "Where the information is more than five years old.",
+           "Where the official has already left the service."],
+     exp:"The carve-out covers <strong>evidence before the CJEU or a Disciplinary Board</strong> (on matters concerning servants of the Union). Age of information is irrelevant, and the duty — like Art 17 confidentiality — <strong>survives leaving the service</strong>."},
+    {q:"Under Article 21a, after the hierarchical authority immediately above confirms a contested order in writing, the official must carry it out unless:",
+     opts:["It is manifestly illegal or constitutes a breach of the relevant safety standards.",
+           "The official maintains, in writing, that the order is irregular.",
+           "The order has significant budgetary implications.",
+           "The Staff Committee objects to its execution."],
+     exp:"Only two shields: <strong>manifest illegality</strong> and <strong>breach of safety standards</strong>. Everything else must be executed once confirmed in writing — and the official who raised the alarm is <strong>protected from prejudice</strong> for having done so."},
+    {q:"Under Article 24, the Union assists and compensates officials facing threats, defamation or harm due to their role:",
+     opts:["Unless the damage was caused by the official's own negligence.",
+           "In all cases, without conditions.",
+           "Only where the perpetrator is another official.",
+           "Only upon a court finding against the perpetrator."],
+     exp:"The duty of protection has a fault-condition: no compensation where the official <strong>caused the damage</strong> (intentionally or through grave negligence) — and compensation is subsidiary to recovery from the actual wrongdoer."}
+  ]},
+
+/* ==================== MODULE 3: RECRUITMENT & CAREER ==================== */
+{ id:"m3", n:"3", name:"Recruitment & career", blurb:"Art 27–34 · 9 months' probation · automatic steps, non-automatic promotion",
+  cards:[
+    {q:"Under Article 27, recruitment shall be directed to securing officials:",
+     opts:["Of the highest standard of ability, efficiency and integrity, recruited on the broadest possible geographical basis — with no posts reserved for nationals of any specific Member State.",
+           "Of the highest standard of ability, efficiency and independence, with posts allocated between Member States by national quotas.",
+           "Of the highest standard of ability, efficiency and integrity, with a minimum number of posts guaranteed to each Member State.",
+           "Reflecting the population of each Member State, on the basis of merit."],
+     exp:"The Article 27 triad: <strong>ability, efficiency, INTEGRITY</strong> + broadest geographical basis + <strong>no reserved posts</strong>. Institutions may adopt measures after observing a <strong>significant unjustified imbalance between nationalities</strong> — but those measures must <strong>never produce recruitment criteria other than merit</strong>."},
+    {q:"Under Articles 29 and 30, before filling a vacant post and running a competition:",
+     opts:["The institution first considers transfer, promotion, reserve lists or a competition; for each competition a selection board draws up the list of suitable candidates, and the appointing authority decides whom to appoint.",
+           "The institution must always organise a new open competition; the selection board appoints the successful candidates.",
+           "The institution first considers external recruitment; the appointing authority draws up the list of suitable candidates.",
+           "The institution consults EPSO, which decides whom to appoint from the reserve list."],
+     exp:"Order of options: <strong>internal routes first</strong> (transfer, promotion, reserve lists) — though in practice most officials come via <strong>open competitions</strong>. Division of labour: <strong>selection board = list of suitable candidates; appointing authority = the appointment</strong>. The board never appoints."},
+    {q:"The probationary period served by officials before establishment is:",
+     opts:["Nine months.",
+           "Six months.",
+           "Twelve months.",
+           "Two years."],
+     exp:"<strong>Nine months (Art 34)</strong> — with the probation report assessing conduct against Title II. Two years is the <strong>step-advancement</strong> rhythm; don't let the career clocks blur together."},
+    {q:"Which statement correctly contrasts step advancement and promotion?",
+     opts:["Step advancement is normally automatic after two years in a step, unless performance is unsatisfactory; promotion is not automatic and is based on comparative merits, including reports, languages and responsibilities.",
+           "Both are automatic after two years, subject to satisfactory performance.",
+           "Step advancement is based on comparative merits; promotion is automatic after two years.",
+           "Step advancement requires a competition; promotion requires certification."],
+     exp:"The pair to memorise: <strong>step — automatic every two years (bar unsatisfactory performance); promotion — comparative merit</strong> (appraisal reports, use of languages, level of responsibilities). Annual appraisal covers <strong>ability, efficiency and conduct</strong>."},
+    {q:"An AST official may move to the AD function group through:",
+     opts:["The certification procedure — a specific training and selection procedure.",
+           "Automatic reclassification after ten years of service.",
+           "A new open competition only.",
+           "A decision of their Director-General, after consulting the Staff Committee."],
+     exp:"<strong>Certification</strong>: training + selection, the internal bridge from AST to AD. No automatic seniority route exists, and while an open competition is always possible, certification is the dedicated procedure the fiche names."},
+    {q:"For appointments at grades AD13–AD14 in the Commission:",
+     opts:["The relevant Commissioner and the Executive Vice-President are consulted — whereas for AD9–AD12 appointments only the Commissioner is consulted.",
+           "Only the President of the Commission is consulted.",
+           "The relevant Commissioner is consulted — whereas for AD9–AD12 the Executive Vice-President is also consulted.",
+           "The College decides by oral procedure in all cases."],
+     exp:"The consultation ladder climbs with the grade: <strong>AD9–AD12 — Commissioner; AD13–AD14 — Commissioner + Executive Vice-President</strong>. Option c) simply inverts the two rungs."},
+    {q:"Under Article 31, successful candidates are appointed:",
+     opts:["To the grade and function group set out in the notice of the competition they passed.",
+           "To the grade proposed by the selection board on the basis of their results.",
+           "To AD5 in all cases, regardless of the competition.",
+           "To the grade negotiated individually with the appointing authority."],
+     exp:"The <strong>competition notice</strong> fixes the grade/function group — no board discretion, no negotiation. That is why the notice is legally central to every EPSO competition."}
+  ]},
+
+/* ==================== MODULE 4: DISCIPLINE, COMPLAINTS & CONDITIONS ==================== */
+{ id:"m4", n:"4", name:"Discipline, complaints & working conditions", blurb:"Art 86, 90, 91 · 4 months vs 3 months · 66 – 58 – 70",
+  cards:[
+    {q:"Under Article 86, an official is liable to disciplinary action for failure to comply with obligations under the Staff Regulations:",
+     opts:["Whether the failure is intentional or through negligence — and this applies to former officials as well.",
+           "Only where the failure is intentional.",
+           "Only where the failure caused financial damage to the Union.",
+           "Only during active service, since obligations lapse on departure."],
+     exp:"Article 86 catches <strong>intent AND negligence</strong>, and expressly covers <strong>former officials</strong>. Several Title II duties (integrity, confidentiality, court testimony) explicitly survive departure — discipline follows them."},
+    {q:"Under Article 90(1), if the appointing authority does not reply to a staff member's request within four months:",
+     opts:["The silence constitutes an implied rejection, against which a complaint can be lodged.",
+           "The silence constitutes implied acceptance of the request.",
+           "The request is automatically escalated to the Ombudsman.",
+           "The four-month period restarts once, after which acceptance is implied."],
+     exp:"<strong>Four months' silence = implied REJECTION</strong> — the opposite polarity to Article 17a's publication silence (no objection) and Article 16's post-service silence (implicit acceptance). Three silences, three different meanings: prime hard-mode material."},
+    {q:"The time limits in the complaints and appeals system are:",
+     opts:["A complaint against an act adversely affecting the person within three months (Art 90(2)); a court action after the complaint stage, generally within three months (Art 91).",
+           "A complaint within four months; a court action within six months.",
+           "A complaint within three months; a court action within one month.",
+           "A complaint within two months; a court action within two months."],
+     exp:"The symmetric pair: <strong>3 months to complain · 3 months to sue</strong> (after the complaint stage — the complaint is the compulsory prelude to court). The <strong>4 months</strong> belongs to the administration's deadline to answer a request, not to the official."},
+    {q:"Under the Staff Regulations, an official is retired automatically:",
+     opts:["On the last day of the month in which they reach 66 — or, where an exception allows working until 70, on the last day of the month in which they reach that age.",
+           "On their 66th birthday.",
+           "On the last day of the year in which they reach 66.",
+           "On the last day of the month in which they reach 65, extendable to 67."],
+     exp:"<strong>Automatic at 66, last day of the month</strong>; exceptionally an official may work <strong>until 70</strong> (then automatic on the same last-day-of-month logic). Early retirement on request: from <strong>58</strong> up to pensionable age."},
+    {q:"The standard working and leave conditions under the Staff Regulations are:",
+     opts:["A working week of 40 to 42 hours and annual leave of 24 to 30 days.",
+           "A working week of 37.5 to 40 hours and annual leave of 20 to 25 days.",
+           "A working week of 40 hours and annual leave of 30 to 35 days.",
+           "A working week of 42 to 45 hours and annual leave of 24 days."],
+     exp:"<strong>40–42 hours · 24–30 days</strong> — both ranges, not single figures. Two number-pairs the exam can distort in four directions."},
+    {q:"An official may retire AT THEIR OWN REQUEST:",
+     opts:["Where they have reached pensionable age, or where they are between 58 and pensionable age.",
+           "Only upon reaching pensionable age.",
+           "At any age after twenty years of service.",
+           "From the age of 55, with a reduced pension."],
+     exp:"Voluntary retirement: <strong>at pensionable age, or in the 58-to-pensionable-age window</strong> — effective the last day of the month of the request. No service-years route and no 55 threshold appear in the fiche."}
+  ]},
+
+/* ==================== MODULE 5: THE TWO CODES ==================== */
+{ id:"m5", n:"5", name:"The two Codes of Conduct", blurb:"2000 vs 2018 · 10 years of interests · 2-year vs 3-year scrutiny",
+  cards:[
+    {q:"The Code of Good Administrative Behaviour was adopted:",
+     opts:["In 2000, as an annex to the Commission's Rules of Procedure.",
+           "In 2018, by a Commission decision on the conduct of its Members.",
+           "In 2010, together with the revised Rules of Procedure.",
+           "In 1995, following the creation of the Ombudsman."],
+     exp:"<strong>2000, annexed to the Rules of Procedure</strong> — governing staff relations with the PUBLIC. The <strong>2018 decision is the Code of Conduct for MEMBERS of the Commission</strong>. Two codes, two audiences, eighteen years apart."},
+    {q:"The general principles the Commission respects in its relations with the public under the Code of Good Administrative Behaviour are:",
+     opts:["Lawfulness, non-discrimination and equal treatment, proportionality, and consistency.",
+           "Independence, impartiality, objectivity and loyalty.",
+           "Transparency, accountability, efficiency and economy.",
+           "Lawfulness, subsidiarity, proportionality and conferral."],
+     exp:"The four: <strong>lawfulness · non-discrimination/equal treatment · proportionality (measures proportional to the aim) · consistency</strong> — plus conduct principles like independence, impartiality, objectivity and <strong>prompt handling of enquiries</strong>. Option d) smuggles in treaty principles governing COMPETENCES, not administration."},
+    {q:"The difference between the Staff Regulations and the Code of Good Administrative Behaviour is that:",
+     opts:["The Staff Regulations focus on the employment conditions and rights of EU civil servants, while the Code aims to ensure the Commission's administrative activities are conducted fairly and transparently towards the public.",
+           "The Staff Regulations apply to Commissioners, while the Code applies to officials.",
+           "The Code is legally binding, while the Staff Regulations are guidance.",
+           "There is no difference; the Code merely restates the Staff Regulations."],
+     exp:"<strong>Employment relationship (Staff Regulations) vs conduct towards the PUBLIC (the Code)</strong> — the fiche's own contrast, verbatim. Commissioners have their separate 2018 Code."},
+    {q:"Under the Code of Conduct for Members of the Commission, Commissioners must declare:",
+     opts:["Any positions held in the last ten years, financial interests that could give rise to a conflict, and membership of bodies intended to influence public functions — with declarations updated at least annually, scrutinised under the President's authority and published.",
+           "Any positions held in the last five years and financial interests above EUR 10,000, in a confidential register.",
+           "Only current financial interests, reviewed by the Independent Ethical Committee each year.",
+           "Positions held in the last ten years, in a declaration submitted once, upon taking office."],
+     exp:"<strong>Ten years of positions · conflict-prone financial interests · influence-body memberships</strong>; the obligation binds <strong>Commissioners-designate and the President-elect BEFORE taking office</strong> (the EP examines the declarations at the hearings), and declarations are <strong>updated at least annually and PUBLISHED</strong>."},
+    {q:"Which statement about Commissioners and elections is correct?",
+     opts:["They may participate in European Parliament elections without using Commission resources, whereas for national, regional or local elections they normally need to withdraw from the Commission or take unpaid leave.",
+           "They must resign to stand in any election, European or national.",
+           "They may participate in any election while remaining fully in office.",
+           "They may stand in national elections but never in European Parliament elections."],
+     exp:"The asymmetry: <strong>EP elections — allowed in office (no Commission resources); national/regional/local — normally withdrawal or unpaid leave</strong>. Both blanket options (always resign / never restricted) are wrong."},
+    {q:"The post-term scrutiny period for former Commissioners is:",
+     opts:["Two years — three years for a former Commission President — during which intended professional activities must be notified, with the Independent Ethical Committee consulted where the activity is linked to the former portfolio.",
+           "Three years — five years for a former President.",
+           "Twelve months, aligned with the senior officials' lobbying ban.",
+           "Two years for all former Members, including the President."],
+     exp:"<strong>2 years for Commissioners, 3 for the President</strong>; portfolio-linked activities need prior consultation of the <strong>Independent Ethical Committee</strong>. The 12-month figure is the <strong>senior OFFICIALS'</strong> lobbying ban under Article 16 — a different population."},
+    {q:"In the event of a breach of their obligations, former Commissioners may be sanctioned by:",
+     opts:["The Court of Justice, which may deprive them of their right to a pension or other benefits — while the President of the Commission always has the power to ask a serving Commissioner to resign.",
+           "The European Parliament, which may withhold their pension.",
+           "The Council, acting by qualified majority on a proposal from the President.",
+           "The Independent Ethical Committee, which may impose financial penalties."],
+     exp:"Sanctions live at the top: <strong>CJEU — pension/benefit deprivation; President — resignation requests</strong> (Art 17(6) TEU behind it). The Independent Ethical Committee only <strong>advises</strong>; it has no sanctioning power."}
+  ]},
+
+/* ==================== MODULE 6: HR STRATEGY & GREENING ==================== */
+{ id:"m6", n:"6", name:"HR strategy & greening", blurb:"The four pillars · Fit@work · −60% by 2030",
+  cards:[
+    {q:"The pillars of the Commission's HR strategy are:",
+     opts:["Attractiveness; selection and recruitment; career; and cross-cutting HR processes.",
+           "Recruitment; retention; retirement; and reorganisation.",
+           "Attractiveness; digitalisation; enlargement-readiness; and mobility.",
+           "Selection; appraisal; promotion; and discipline."],
+     exp:"Four pillars: <strong>attractiveness</strong> (inclusive, flexible, green, wellbeing — <strong>Fit@work</strong> — support to newcomers, families, pensioners), <strong>selection and recruitment</strong> (faster competitions, gender equality at all management levels, geographical balance, JPP), <strong>career</strong> (mobility, task forces, learning, trust- and results-based management), and <strong>cross-cutting HR processes</strong>."},
+    {q:"Under the 'selection and recruitment' pillar, the HR strategy aims at:",
+     opts:["Faster competitions, gender equality at all management levels and geographical balance.",
+           "Longer, more thorough competitions and national quotas for management posts.",
+           "Outsourcing selection to private assessment centres.",
+           "Recruitment based on seniority within national administrations."],
+     exp:"<strong>Faster competitions · gender equality at ALL management levels · geographical balance</strong> (plus the Junior Professionals Programme). National quotas would collide head-on with Article 27's no-reserved-posts rule."},
+    {q:"The cross-cutting HR processes pillar focuses on:",
+     opts:["Simplification, once-only provision of data, and transparency.",
+           "Centralisation, annual data resubmission, and confidentiality.",
+           "Digitalisation, outsourcing, and decentralisation.",
+           "Mobility, task forces, and learning opportunities."],
+     exp:"<strong>Simplification · ONCE-ONLY data provision · transparency</strong>. Option d) is real strategy content — but it belongs to the <strong>career</strong> pillar. Right words, wrong drawer: a classic hard-mode move."},
+    {q:"Under 'Greening the Commission', the institution commits to:",
+     opts:["Corporate climate neutrality by 2030, reducing CO2 emissions by at least 60% compared to 2005 and compensating the remaining 2030 emissions with carbon removals.",
+           "Corporate climate neutrality by 2050, reducing emissions by 55% compared to 1990.",
+           "Corporate climate neutrality by 2030, reducing emissions by 30% compared to 2005.",
+           "Zero emissions by 2030, without recourse to carbon removals."],
+     exp:"<strong>Neutrality by 2030 = at least −60% vs 2005 + carbon removals for the remainder</strong>. Option b) recycles the EU-wide climate-law figures (55%, 1990, 2050) — institution-level and Union-level targets are different numbers, and the exam knows it."}
+  ]}
+
+];
+
+/* give every question a stable id */
+MODULES.forEach(m => m.cards.forEach((c,i)=> c.id = m.id+"_"+i));
+
+/* ============================ STORAGE ============================ */
+const STORE_KEY = "eu_hr_ethics_mcq_v1";
+const memStore = {};
+async function loadProgress(){
+  try{
+    const s = localStorage.getItem(STORE_KEY);
+    return s ? JSON.parse(s) : {};
+  }catch(e){
+    return memStore[STORE_KEY] ? JSON.parse(memStore[STORE_KEY]) : {};
+  }
+}
+async function saveProgress(obj){
+  const s = JSON.stringify(obj);
+  memStore[STORE_KEY] = s;
+  try{ localStorage.setItem(STORE_KEY, s); }catch(e){/* in-memory only */}
+}
+
+let progress = {};
+function isKnown(id){ return progress[id] === "known"; }
+function moduleKnown(m){ return m.cards.filter(c=>isKnown(c.id)).length; }
+
+/* ============================ STAR RING ============================ */
+function buildRing(elm, lit, total, size){
+  total = total || 12; size = size || 54;
+  const r = size/2 - size*0.13;
+  const fs = size*0.17;
+  elm.innerHTML = "";
+  elm.classList.add("ring");
+  elm.style.width = size+"px"; elm.style.height = size+"px";
+  for(let i=0;i<total;i++){
+    const ang = i*(360/total);
+    const s = document.createElement("span");
+    s.className = "star" + (i<lit ? " lit":"");
+    s.textContent = "★";
+    s.style.fontSize = fs+"px";
+    s.style.transform = "translate(-50%,-50%) rotate("+ang+"deg) translateY("+(-r)+"px) rotate("+(-ang)+"deg)";
+    elm.appendChild(s);
+  }
+  const c = document.createElement("div");
+  c.className = "center";
+  c.style.fontSize = (size*0.22)+"px";
+  c.textContent = Math.round((lit/total)*100)+"%";
+  elm.appendChild(c);
+}
+function ringLit(known, total){ return total===0?0:Math.round((known/total)*12); }
+
+/* ============================ HOME ============================ */
+const el = id => document.getElementById(id);
+
+function renderHome(){
+  const totalCards = MODULES.reduce((a,m)=>a+m.cards.length,0);
+  const knownCards = MODULES.reduce((a,m)=>a+moduleKnown(m),0);
+  el("globalTally").textContent = knownCards+" / "+totalCards+" mastered";
+  buildRing(el("mastRing"), ringLit(knownCards,totalCards), 12, 52);
+
+  const list = el("modList");
+  list.innerHTML = "";
+  MODULES.forEach(m=>{
+    const known = moduleKnown(m), tot = m.cards.length;
+    const pct = tot? known/tot : 0;
+    const b = document.createElement("button");
+    b.className = "mod";
+    b.innerHTML =
+      '<span class="num">'+m.n+'</span>'+
+      '<span class="body">'+
+        '<p class="title">'+m.name+'</p>'+
+        '<p class="blurb">'+m.blurb+'</p>'+
+        '<span class="barwrap"><span class="bar '+(pct>=1?'done':'')+'" style="width:'+Math.round(pct*100)+'%"></span></span>'+
+      '</span>'+
+      '<span class="ring-wrap"></span>';
+    b.addEventListener("click", ()=> openDeck(m));
+    list.appendChild(b);
+    buildRing(b.querySelector(".ring-wrap"), ringLit(known,tot), 12, 46);
+  });
+}
+
+/* ============================ STUDY ============================ */
+let curMod=null, order=[], idx=0, missesOnly=false, reviewAll=false;
+let answered=false, sessRight=0, sessTotal=0;
+const LETTERS = ["a","b","c","d"];
+
+function buildOrder(){
+  let cards;
+  if(reviewAll){
+    cards = [];
+    MODULES.forEach(m=> m.cards.forEach(c=> cards.push(Object.assign({_mod:m},c))));
+  } else {
+    cards = curMod.cards.map(c=> Object.assign({_mod:curMod},c));
+  }
+  if(missesOnly) cards = cards.filter(c=> !isKnown(c.id));
+  return cards;
+}
+
+function openDeck(m, all){
+  reviewAll = !!all;
+  curMod = m || null;
+  missesOnly = false;
+  sessRight = 0; sessTotal = 0;
+  el("missesToggle").classList.remove("on");
+  order = buildOrder();
+  idx = 0;
+  el("home").classList.add("hidden");
+  el("study").classList.add("active");
+  const title = reviewAll ? "Full mock" : m.name;
+  const sub = reviewAll ? "All questions from the 6 modules, shuffled" : "Module "+m.n;
+  el("deckName").firstChild.nodeValue = title;
+  el("deckSub").textContent = sub;
+  if(reviewAll) shuffleOrder();
+  renderCard();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function closeDeck(){
+  el("study").classList.remove("active");
+  el("home").classList.remove("hidden");
+  renderHome();
+}
+
+function renderCard(){
+  answered = false;
+  el("explain").classList.remove("show","good","bad");
+  el("doneBanner").classList.remove("show");
+  el("qcard").style.display = "";
+  el("nextBtn").style.visibility = "hidden";
+  el("sessScore").textContent = sessTotal>0 ? ("Session: "+sessRight+"/"+sessTotal) : "";
+
+  if(order.length === 0){
+    el("qcard").style.display = "none";
+    el("cardPos").textContent = "0";
+    el("cardTotal").textContent = "0";
+    el("doneBanner").classList.add("show");
+    const known = curMod? moduleKnown(curMod): MODULES.reduce((a,m)=>a+moduleKnown(m),0);
+    const tot = curMod? curMod.cards.length : MODULES.reduce((a,m)=>a+m.cards.length,0);
+    buildRing(el("doneRing"), ringLit(known,tot), 12, 58);
+    updateDeckRing();
+    return;
+  }
+
+  if(idx>=order.length) idx = order.length-1;
+  const c = order[idx];
+  el("frontTag").textContent = c._mod ? c._mod.name : "Module";
+  el("qText").innerHTML = c.q;
+  el("cardPos").textContent = (idx+1);
+  el("cardTotal").textContent = order.length;
+  el("prevBtn").disabled = idx===0;
+
+  /* shuffle options; original index 0 is correct */
+  const perm = [0,1,2,3].slice(0, c.opts.length);
+  for(let i=perm.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    const t=perm[i]; perm[i]=perm[j]; perm[j]=t;
+  }
+  const optsBox = el("opts");
+  optsBox.innerHTML = "";
+  perm.forEach((origIdx, pos)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.dataset.orig = origIdx;
+    b.innerHTML = '<span class="letter">'+LETTERS[pos]+'</span><span>'+c.opts[origIdx]+'</span>';
+    b.addEventListener("click", ()=> answer(b, origIdx===0));
+    optsBox.appendChild(b);
+  });
+
+  updateDeckRing();
+}
+
+async function answer(btn, correct){
+  if(answered) return;
+  answered = true;
+  sessTotal++;
+  const c = order[idx];
+
+  const buttons = Array.from(el("opts").children);
+  buttons.forEach(b=>{
+    b.disabled = true;
+    const isCorrect = b.dataset.orig === "0";
+    if(isCorrect) b.classList.add("correct");
+    else if(b===btn) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+
+  const exp = el("explain");
+  if(correct){
+    sessRight++;
+    progress[c.id] = "known";
+    exp.classList.add("good");
+    el("verdictHead").textContent = "Correct — mastered";
+  } else {
+    delete progress[c.id];
+    exp.classList.add("bad");
+    el("verdictHead").textContent = "Not quite — kept in your review pool";
+  }
+  el("expText").innerHTML = c.exp;
+  exp.classList.add("show");
+  el("sessScore").textContent = "Session: "+sessRight+"/"+sessTotal;
+  el("nextBtn").style.visibility = "visible";
+  await saveProgress(progress);
+  updateDeckRing();
+}
+
+function next(){
+  if(!answered && order.length>0) return;
+  if(idx < order.length-1){ idx++; renderCard(); }
+  else {
+    if(missesOnly){ order = buildOrder(); idx = 0; renderCard(); }
+    else checkComplete();
+  }
+}
+
+function checkComplete(){
+  const allKnown = order.length>0 && order.every(c=> isKnown(c.id));
+  if(allKnown){
+    el("qcard").style.display="none";
+    el("nextBtn").style.visibility="hidden";
+    el("doneBanner").classList.add("show");
+    const known = curMod? moduleKnown(curMod): MODULES.reduce((a,m)=>a+moduleKnown(m),0);
+    const tot = curMod? curMod.cards.length : MODULES.reduce((a,m)=>a+m.cards.length,0);
+    buildRing(el("doneRing"), ringLit(known,tot), 12, 58);
+  } else {
+    /* re-run the ones still missed */
+    order = order.filter(c=> !isKnown(c.id));
+    idx = 0; renderCard();
+  }
+}
+
+function updateDeckRing(){
+  if(reviewAll){
+    const known = MODULES.reduce((a,m)=>a+moduleKnown(m),0);
+    const tot = MODULES.reduce((a,m)=>a+m.cards.length,0);
+    buildRing(el("deckRing"), ringLit(known,tot), 12, 46);
+  } else if(curMod){
+    buildRing(el("deckRing"), ringLit(moduleKnown(curMod), curMod.cards.length), 12, 46);
+  }
+}
+
+function shuffleOrder(){
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    const t=order[i]; order[i]=order[j]; order[j]=t;
+  }
+  idx=0;
+}
+
+/* ============================ EVENTS ============================ */
+el("nextBtn").addEventListener("click", next);
+el("prevBtn").addEventListener("click", ()=>{ if(idx>0){idx--;renderCard();} });
+el("shuffleBtn").addEventListener("click", ()=>{ shuffleOrder(); renderCard(); });
+el("backBtn").addEventListener("click", closeDeck);
+el("reviewAllBtn").addEventListener("click", ()=> openDeck(null, true));
+el("missesToggle").addEventListener("click", ()=>{
+  missesOnly = !missesOnly;
+  el("missesToggle").classList.toggle("on", missesOnly);
+  order = buildOrder(); idx=0; renderCard();
+});
+el("resetBtn").addEventListener("click", async ()=>{
+  if(confirm("Reset all progress? This will clear your mastered-question marks.")){
+    progress = {};
+    await saveProgress(progress);
+    renderHome();
+  }
+});
+document.addEventListener("keydown", e=>{
+  if(!el("study").classList.contains("active")) return;
+  const keys = {"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3};
+  if(!answered && (e.key in keys)){
+    const buttons = el("opts").children;
+    if(buttons[keys[e.key]]) buttons[keys[e.key]].click();
+  } else if(answered && (e.code==="Space" || e.code==="ArrowRight" || e.key==="Enter")){
+    e.preventDefault(); next();
+  } else if(e.code==="ArrowLeft" && idx>0){ idx--; renderCard(); }
+});
+
+/* ============================ INIT ============================ */
+(async function init(){
+  progress = await loadProgress();
+  renderHome();
+})();
+</script>
+</body>
+</html>
